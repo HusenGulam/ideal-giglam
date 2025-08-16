@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
+import { Link } from "react-router-dom";
 
 function Allbook() {
   const [showModal, setShowModal] = useState(false);
@@ -96,30 +97,9 @@ function Allbook() {
   return (
     <section className="mt-[100px]">
       {/* Desktop layout */}
-      <div className="hidden lg:flex justify-between gap-4">
-        {boxes.map((box, idx) => (
-          <OrderBox
-            key={idx}
-            title={box.title}
-            sum={box.sum}
-            buttonText="Batafsil"
-            onClick={() => openModal(`${box.title} Zakazlar`, box.modalType)}
-            textColor="#fff"
-            bgColor="#4B0A7A"
-            buttonBg="#fff"
-            buttonTextColor={box.buttonTextColor}
-          />
-        ))}
-      </div>
 
-      {/* Mobile slider */}
-      <div className="lg:hidden relative overflow-hidden w-full">
-        <div
-          className="flex transition-transform duration-500 ease-in-out gap-5"
-          ref={sliderRef}
-          style={{ transform: `translateX(-${currentIndex * 270}px)` }} // 250px width + 20px gap
-        >
-          {[...boxes, ...boxes].map((box, idx) => (
+      <Link to="/info">    <div className="hidden lg:flex justify-between gap-4">
+        {boxes.map((box, idx) => (
             <OrderBox
               key={idx}
               title={box.title}
@@ -130,53 +110,53 @@ function Allbook() {
               bgColor="#4B0A7A"
               buttonBg="#fff"
               buttonTextColor={box.buttonTextColor}
-              width="w-[250px]"
             />
           ))}
         </div>
+      </Link>
 
-        {/* Buttons */}
-        <button
-          onClick={slideLeft}
-          className="absolute left-0 top-1/2 -translate-y-1/2 bg-[#4B0A7A] text-white p-2 rounded-full z-10"
-        >
-          {"<"}
-        </button>
-        <button
-          onClick={slideRight}
-          className="absolute right-0 top-1/2 -translate-y-1/2 bg-[#4B0A7A] text-white p-2 rounded-full z-10"
-        >
-          {">"}
-        </button>
-      </div>
-
-      {/* Modal */}
-      {showModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center z-50 px-4">
-          <div className="bg-white rounded-[20px] p-6 w-full max-w-[400px]">
-            <h2 className="text-[10px] sm:text-[22px] md:text-[24px] font-bold text-[#4B0A7A] mb-4">
-              {modalTitle}
-            </h2>
-            <ul className="space-y-2">
-              {orders.map((order) => (
-                <li
-                  key={order.id}
-                  className="border border-gray-300 rounded-lg p-2 flex justify-between text-[10px] sm:text-[16px]"
-                >
-                  <span>{order.name}</span>
-                  <span>{order.summa}</span>
-                </li>
-              ))}
-            </ul>
-            <button
-              onClick={() => setShowModal(false)}
-              className="mt-4 bg-[#4B0A7A] text-white px-4 py-2 rounded-lg w-full text-[9px] sm:text-[18px]"
+      {/* Mobile slider */}
+      <Link to="/info">
+          <div className="lg:hidden relative overflow-hidden w-full">
+            <div
+              className="flex transition-transform duration-500 ease-in-out gap-5"
+              ref={sliderRef}
+              style={{ transform: `translateX(-${currentIndex * 270}px)` }} // 250px width + 20px gap
             >
-              Yopish
+              {[...boxes, ...boxes].map((box, idx) => (
+                <OrderBox
+                  key={idx}
+                  title={box.title}
+                  sum={box.sum}
+                  buttonText="Batafsil"
+                  onClick={() => openModal(`${box.title} Zakazlar`, box.modalType)}
+                  textColor="#fff"
+                  bgColor="#4B0A7A"
+                  buttonBg="#fff"
+                  buttonTextColor={box.buttonTextColor}
+                  width="w-[250px]"
+                />
+              ))}
+            </div>
+
+            {/* Buttons */}
+            <button
+              onClick={slideLeft}
+              className="absolute left-0 top-1/2 -translate-y-1/2 bg-[#4B0A7A] text-white p-2 rounded-full z-10"
+            >
+              {"<"}
+            </button>
+            <button
+              onClick={slideRight}
+              className="absolute right-0 top-1/2 -translate-y-1/2 bg-[#4B0A7A] text-white p-2 rounded-full z-10"
+            >
+              {">"}
             </button>
           </div>
-        </div>
-      )}
+      </Link>
+
+      {/* Modal */}
+    
     </section>
   );
 }

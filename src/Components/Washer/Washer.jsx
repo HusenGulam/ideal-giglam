@@ -4,7 +4,6 @@ import Information from "../Information/Information";
 import { FaChevronDown, FaChevronUp } from "react-icons/fa";
 
 function Washer() {
-
   const [ordersEditable, setOrdersEditable] = useState([]);
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [selectedOrderIdx, setSelectedOrderIdx] = useState(null);
@@ -18,19 +17,15 @@ function Washer() {
     }
   }, []);
 
-  const toggleDetails = () => {
-    setDetailsOpen(!detailsOpen);
-  };
+  const toggleDetails = () => setDetailsOpen(!detailsOpen);
 
   const selectOrder = (idx) => {
     setSelectedOrderIdx(idx);
-    setSelectedBookIdx(null); 
+    setSelectedBookIdx(null);
     setDetailsOpen(false);
   };
 
-  const selectBook = (bookIdx) => {
-    setSelectedBookIdx(bookIdx);
-  };
+  const selectBook = (bookIdx) => setSelectedBookIdx(bookIdx);
 
   const handleSizeChange = (bookIdx, newSize) => {
     if (selectedOrderIdx === null) return;
@@ -41,7 +36,24 @@ function Washer() {
 
     updated[selectedOrderIdx].orders[bookIdx].size = sizeNum;
 
-    const price = (sizeNum / 30) * 600000;
+    const count = Number(updated[selectedOrderIdx].orders[bookIdx].count || 1);
+    const price = (sizeNum / 30) * 600000 * count;
+    updated[selectedOrderIdx].orders[bookIdx].price = price;
+
+    setOrdersEditable(updated);
+  };
+
+  const handleCountChange = (bookIdx, newCount) => {
+    if (selectedOrderIdx === null) return;
+    const updated = [...ordersEditable];
+
+    const countNum = Number(newCount);
+    if (isNaN(countNum) || countNum < 0) return;
+
+    updated[selectedOrderIdx].orders[bookIdx].count = countNum;
+
+    const size = Number(updated[selectedOrderIdx].orders[bookIdx].size || 0);
+    const price = (size / 30) * 600000 * countNum;
     updated[selectedOrderIdx].orders[bookIdx].price = price;
 
     setOrdersEditable(updated);
@@ -67,9 +79,6 @@ function Washer() {
   };
 
   const selectedOrder = selectedOrderIdx !== null ? ordersEditable[selectedOrderIdx] : null;
-  const totalPrice = selectedOrder
-  ? selectedOrder.orders.reduce((sum, o) => sum + Number(o.price || 0), 0)
-  : 0;
 
   return (
     <section>
@@ -93,10 +102,18 @@ function Washer() {
                 {ordersEditable.map((order, idx) => (
                   <li
                     key={idx}
-                    className="cursor-pointer px-6 py-3 hover:bg-purple-300 border-b border-purple-300 last:border-0"
+                    className="cursor-pointer px-4 sm:px-6 py-3 hover:bg-purple-300 border-b border-purple-300 last:border-0"
                     onClick={() => selectOrder(idx)}
                   >
-                    Mijoz: {order.customer.name} — {order.customer.phone}
+                    <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-0">
+                      <span className="font-semibold text-sm sm:text-base">
+                        Mijoz: {order.customer.name}
+                      </span>
+                      <span className="text-sm sm:text-base">{order.customer.phone}</span>
+                      <span className="text-sm sm:text-base">
+                        Sana: {order.customer.date}
+                      </span>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -105,64 +122,78 @@ function Washer() {
         )}
 
         {selectedOrder && (
-  <div className="max-w-xl mx-auto bg-purple-50 border border-purple-300 rounded p-4 mt-6">
-    <h2 className="font-semibold text-lg mb-4">
-      Mijoz: {selectedOrder.customer.name} — {selectedOrder.customer.phone}
-    </h2>
+          <div className="max-w-xl mx-auto bg-purple-50 border border-purple-300 rounded p-4 mt-6">
+            <h2 className="font-semibold text-lg mb-4 max-[300px]:text-[12px]">
+              Mijoz: {selectedOrder.customer.name} — {selectedOrder.customer.phone} {" "} <br />
+              sana : {selectedOrder.customer.date}
+            </h2>
 
-    <ul className="space-y-3">
-      {selectedOrder.orders.map((book, bookIdx) => (
-        <li
-          key={book.id}
-          className={`flex justify-between items-center p-3 rounded cursor-pointer ${
-            selectedBookIdx === bookIdx ? "bg-purple-300" : "bg-purple-200"
-          }`}
-          onClick={() => selectBook(bookIdx)}
-        >
-          <div>
-            <p className="font-semibold">{book.type}</p>
-            <p>{book.count} dona</p>
+            <ul className="space-y-3">
+              {selectedOrder.orders.map((book, bookIdx) => (
+                <li
+                  key={book.id}
+                  className={`flex flex-col sm:flex-row justify-between items-start sm:items-center p-3 rounded cursor-pointer gap-2 sm:gap-4 max-[300px]:text-[12px] ${
+                    selectedBookIdx === bookIdx ? "bg-purple-300" : "bg-purple-200"
+                  }`}
+                  onClick={() => selectBook(bookIdx)}
+                >
+                  <div className="flex flex-col">
+                    <p className="font-semibold">{book.type}</p>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-4 w-full sm:w-auto">
+                    <div className="flex items-center gap-2 w-full sm:w-auto">
+                      <input
+                        type="number"
+                        min="0"
+                        className="w-full sm:w-16 p-1 rounded border border-purple-400"
+                        value={
+                          selectedBookIdx === bookIdx
+                            ? ordersEditable[selectedOrderIdx].orders[bookIdx].count
+                            : book.count
+                        }
+                        onChange={(e) => handleCountChange(bookIdx, e.target.value)}
+                      />
+                      <span>dona</span>
+                    </div>
+                    <div className="flex items-center gap-2 w-full sm:w-auto">
+                      <input
+                        type="number"
+                        min="0"
+                        className="w-full sm:w-20 p-1 rounded border border-purple-400"
+                        value={
+                          selectedBookIdx === bookIdx
+                            ? ordersEditable[selectedOrderIdx].orders[bookIdx].size
+                            : book.size
+                        }
+                        onChange={(e) => handleSizeChange(bookIdx, e.target.value)}
+                      />
+                      <span>m²</span>
+                    </div>
+                    <span className="font-semibold">
+                      {(book.price ?? 0).toLocaleString()} so'm
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-4 font-semibold text-right text-purple-700 max-[300px]:text-[10px]">
+              Umumiy narx:{" "}
+              {selectedOrder.orders
+                .reduce((sum, o) => sum + Number(o.price ?? 0), 0)
+                .toLocaleString()}{" "}
+              so'm
+            </div>
+
+            <button
+              onClick={handleSend}
+              className="mt-4 w-full sm:w-auto bg-purple-700 text-white px-6 py-2 rounded hover:bg-purple-800 max-[300px]:text-[8px]"
+            >
+              O'lchamni Saqlash va Yuborish
+            </button>
           </div>
-
-          <div className="flex items-center gap-4">
-            <input
-              type="number"
-              min="0"
-              className="w-20 p-1 rounded border border-purple-400"
-              value={
-                selectedBookIdx === bookIdx
-                  ? ordersEditable[selectedOrderIdx].orders[bookIdx].size
-                  : book.size
-              }
-              onChange={(e) => handleSizeChange(bookIdx, e.target.value)}
-            />
-            <span>m²</span>
-
-            <span className="font-semibold ml-4">
-              {(book.price ?? 0).toLocaleString()} so'm
-            </span>
-          </div>
-        </li>
-      ))}
-    </ul>
-
-    <div className="mt-4 font-semibold text-right text-purple-700">
-      Umumiy narx:{" "}
-      {selectedOrder.orders
-        .reduce((sum, o) => sum + Number(o.price ?? 0), 0)
-        .toLocaleString()}{" "}
-      so'm
-    </div>
-
-    <button
-      onClick={handleSend}
-      className="mt-4 bg-purple-700 text-white px-6 py-2 rounded hover:bg-purple-800"
-    >
-      O'lchamni Saqlash va Yuborish
-    </button>
-  </div>
-)}
-
+        )}
       </Container>
     </section>
   );

@@ -31,11 +31,11 @@ export default function Login() {
 
   return (
     <div className="flex flex-col items-center justify-center h-screen bg-[#4B0A7A]">
-      <img src={Logo} className="w-[200px]" alt="Ideal Gilam Logo" />
+      <img src={Logo} className="w-[200px] max-[300px]:w-[50%]" alt="Ideal Gilam Logo" />
       <br />
       <form
         onSubmit={handleLogin}
-        className="bg-white rounded-2xl shadow-lg p-8 w-[350px] flex flex-col items-center space-y-6"
+        className="bg-white rounded-2xl shadow-lg p-6 w-[350px] flex flex-col items-center space-y-6  max-[400px]:w-[90%] max-[400px]:h-[50%] max-[400px]:space-y-2 max-[400px]:p-3"
       >
         <div className="w-full">
           <label className="block text-[#4B0A7A] font-semibold mb-1">
@@ -45,7 +45,7 @@ export default function Login() {
             value={role}
             onChange={(e) => setRole(e.target.value)}
             required
-            className="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500"
+            className="w-full border border-gray-300 rounded-lg px-1 py-2 focus:outline-none focus:ring-2 focus:ring-purple-500]:"
           >
             <option value="" className="bg-[#4B0A7A] text-[#fff]">Tanlang</option>
             <option value="Admin" className="bg-[#4B0A7A] text-[#fff]">Admin</option>
@@ -89,7 +89,7 @@ export default function Login() {
 
         <button
           type="submit"
-          className="w-full bg-[#4B0A7A]  text-white font-bold py-2 px-4 rounded-lg transition duration-300"
+          className="w-full bg-[#4B0A7A]  text-white font-bold py-2 px-4 rounded-lg transition duration-300 max-[200px]:text-[10px]"
         >
           Kirish
         </button>

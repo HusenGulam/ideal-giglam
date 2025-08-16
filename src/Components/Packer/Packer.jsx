@@ -51,7 +51,7 @@ function Packer() {
     selectedOrderIdx !== null ? packerOrders[selectedOrderIdx] : null;
 
   return (
-    <section>
+    <section className="px-2 sm:px-0">
       <Container>
         <Information />
 
@@ -84,56 +84,56 @@ function Packer() {
         )}
 
         {selectedOrder && (
-        <div className="max-w-xl mx-auto bg-purple-50 border border-purple-300 rounded p-4 mt-6">
-          <h2 className="font-semibold text-lg mb-4">
-            Mijoz: {selectedOrder.customer.name}
-          </h2>
+          <div className="max-w-xl mx-auto bg-purple-50 border border-purple-300 rounded p-4 mt-6">
+            <h2 className="font-semibold text-lg mb-4 max-[350px]:text-[12px]">
+              Mijoz: {selectedOrder.customer.name}
+            </h2>
 
-          <ul className="space-y-3">
-            {selectedOrder.orders.map((book) => (
-              <li
-                key={book.id}
-                className="flex justify-between items-center p-3 rounded bg-purple-200"
-              >
-                <div>
-                  <p className="font-semibold">{book.type}</p>
-                  <p>{book.count} dona</p>
-                </div>
+            <ul className="space-y-3 max-[300px]:w-[100%]">
+              {selectedOrder.orders.map((book) => (
+                <li
+                  key={book.id}
+                  className="flex justify-between items-center p-3 rounded bg-purple-200 max-[500px]:flex-col max-[500px]:items-start max-[500px]:gap-2 max-[350px]:text-[12px]"
+                >
+                  <div className="w-full max-[500px]:mb-2">
+                    <p className="font-semibold">{book.type}</p>
+                    <p>{book.count} dona</p>
+                     sana : {selectedOrder.customer.date}
+                  </div>
 
-                <div className="flex items-center gap-4">
-                  <input
-                    type="number"
-                    value={book.size}
-                    readOnly
-                    className="w-20 p-1 rounded border border-purple-400 bg-gray-200 cursor-not-allowed"
-                  />
-                  <span>m²</span>
+                  <div className="flex items-center gap-4 max-[500px]:w-full max-[500px]:justify-between max-[350px]:flex-col max-[350px]:items-start max-[350px]:gap-1">
+                    <input
+                      type="number"
+                      value={book.size}
+                      readOnly
+                      className="w-20 p-1 rounded border border-purple-400 bg-gray-200 cursor-not-allowed max-[500px]:w-16 max-[350px]:p-0"
+                    />
+                    <span>m²</span>
 
-                  <span className="font-semibold ml-4">
-                    {(book.price ?? 0).toLocaleString()} so'm
-                  </span>
-                </div>
-              </li>
-            ))}
-          </ul>
+                    <span className="font-semibold ml-4 max-[500px]:ml-0 max-[350px]:text-[8px]">
+                      {(book.price ?? 0).toLocaleString()} so'm
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
 
-          <div className="mt-4 font-semibold text-right text-purple-700">
-            Umumiy narx:{" "}
-            {selectedOrder.orders
-              .reduce((sum, o) => sum + Number(o.price ?? 0), 0)
-              .toLocaleString()}{" "}
-            so'm
+            <div className="mt-4 font-semibold text-right text-purple-700 max-[500px]:text-left max-[350px]:text-[12px]">
+              Umumiy narx:{" "}
+              {selectedOrder.orders
+                .reduce((sum, o) => sum + Number(o.price ?? 0), 0)
+                .toLocaleString()}{" "}
+              so'm
+            </div>
+
+            <button
+              onClick={handleSendToDeliverer}
+              className="mt-4 bg-purple-700 text-white px-6 py-2 rounded hover:bg-purple-800 w-full max-[350px]:text-[10px]"
+            >
+              Yuborish (Deliverer ga)
+            </button>
           </div>
-
-          <button
-            onClick={handleSendToDeliverer}
-            className="mt-4 bg-purple-700 text-white px-6 py-2 rounded hover:bg-purple-800 w-full"
-          >
-            Yuborish (Deliverer ga)
-          </button>
-        </div>
-      )}
-
+        )}
       </Container>
     </section>
   );
